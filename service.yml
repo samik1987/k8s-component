@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-app-service
+spec:
+  type: ClusterIP
+  selector:
+    app: my-application
+  ports:
+    - name: v1-port
+      port: 8081        # service port (inside cluster)
+      targetPort: 8081  # container port in the pod
+  #   nodePort: 30080   # external port between 30000–32767 (optional, auto-assign if removed)
+    # - name: v2-port
+    #   port: 8082        # service port (inside cluster)
+    #   targetPort: 8082  # container port in the pod
+    #   nodePort: 30082   # external port between 30000–32767 (optional, auto-assign if removed)
